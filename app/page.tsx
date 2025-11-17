@@ -42,9 +42,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
-
-
+<main className="min-h-screen bg-white overflow-x-hidden">
 
       <motion.nav
         initial={{ y: -100 }}
@@ -54,8 +52,8 @@ export default function Home() {
           : 'bg-transparent'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-1 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-1 lg:px-8">
+<div className="flex justify-between items-center h-16 overflow-x-hidden">
 
             {/* Logo */}
             <motion.div
@@ -72,6 +70,21 @@ export default function Home() {
               </a>
             </motion.div>
 
+            
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className={`transition-colors ${scrolled
+                  ? 'text-gray-700 dark:text-gray-300'
+                  : 'text-gray-900 dark:text-white'
+                  } hover:text-blue-600 dark:hover:text-blue-400`}
+                aria-label="Toggle menu"
+              >
+                {isOpen ? <HiX size={28} /> : <HiMenu size={28} />}
+              </button>
+            </div>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
@@ -96,19 +109,10 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center">
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className={`transition-colors ${scrolled
-                  ? 'text-gray-700 dark:text-gray-300'
-                  : 'text-gray-900 dark:text-white'
-                  } hover:text-blue-600 dark:hover:text-blue-400`}
-                aria-label="Toggle menu"
-              >
-                {isOpen ? <HiX size={28} /> : <HiMenu size={28} />}
-              </button>
-            </div>
+            {/* Spacer for mobile */}
+  {/* <div className="flex-1 md:hidden"></div> */}
+
+            
           </div>
         </div>
 
